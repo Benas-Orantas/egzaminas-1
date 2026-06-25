@@ -23,6 +23,15 @@ public class UserService {
     private final PasswordEncoder encoder;
 
     public void register(String username, String email, String password) {
+        if (users.findAll().isEmpty()) {
+            Users admin = new Users();
+            admin.setEmail("admin@gmail.com");
+            admin.setUsername("admin");
+            admin.setPassword(encoder.encode("admin"));
+            admin.setRole(Role.valueOf("ROLE_ADMIN"));
+            users.save(admin);
+        }
+
         if (users.existsByEmail(email)) {
             throw new EmailIsAlreadyInUseException();
         }
